@@ -1,0 +1,5 @@
+{
+  "checkpoint": "../runs/author-small/policy.pt",
+  "env_id": "rware-small-4ag-v1",
+  "seed": 30000
+}

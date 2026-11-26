@@ -1,0 +1,147 @@
+{
+  "suite": "corridor",
+  "checkpoint": "D:\\coding2022\\reinforcement\\runs\\traffic-v2-refine\\000\\final.pt",
+  "checkpoint_config": {
+    "parent_training_steps": 2000000,
+    "parent_training_seed": 7,
+    "parent_checkpoint_sha256": "5e3155bc26d108a4fb5f8d4ab0682e493c1d51be6d010b427ba2395704449465",
+    "initialization": "legacy-acppo-transfer; fresh optimizer; steps count additional interaction",
+    "algo": "acppo",
+    "obs_dim": 94,
+    "seed": 17,
+    "maps": "multi",
+    "train_layout_indices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31
+    ],
+    "train_counts": [
+      2,
+      3,
+      4
+    ],
+    "shaping": 1.0,
+    "reward_mode": "potential_shaped",
+    "gamma": 0.99,
+    "num_envs": 8,
+    "rollout": 20,
+    "max_episode_steps": 500,
+    "learning_rate": 0.0003,
+    "policy_version": "acppo-traffic-v2",
+    "modules": "000",
+    "clearance_rows": 4,
+    "ray_order": [
+      "front",
+      "right",
+      "back",
+      "left"
+    ],
+    "flow_weight": 0.12,
+    "pick_weight": 0.45,
+    "repeat_window": 3,
+    "warm_start_steps": 50000,
+    "warm_start_candidates": 4,
+    "steps": 80000
+  },
+  "source_sha256": {
+    "eval_traffic.py": "fd4ad10254467fd6fece58c70c76dcbda1b7c0435168c6caffc6d5d6c37cbded",
+    "traffic_diagnostics.py": "a501e755e05df84d956ed3674bfc44009b3f6d3f6204dd110e3f47ae0a9055d0",
+    "transfer_env.py": "6079abcf645aa721f4501ebcb7a84a4a60a6f51d4bed28ac66f54e056244cf2c",
+    "transfer_features.py": "19bdedb7eab0162ea2c0034ca0fdc2deb9937ed7ca213a25423b6f8e36ad9e49",
+    "transfer_traffic.py": "76a9ed33bee659aa9f9711d47904a15c9798ae8d461fc6bf896a2d607e8ab882",
+    "transfer_models.py": "d3ad451172505702b57f34662deb85bc3531736e928db5c2c4a31c181388b926",
+    "traffic_model.py": "c88d9b0e035cc6317973665b68ac4f000f224ac07b7e9beb5a0b0b7454e66b6d"
+  },
+  "checkpoint_sha256": "c3d0469fa2d13020c0c2a1303e1b8b6c8e5e1673e4eeb759d9af5e0b5c52fe81",
+  "layouts": {
+    "0": {
+      "rows": [
+        "###########",
+        "#...###...#",
+        "#x..###...#",
+        "#........g#",
+        "#x..###..x#",
+        "#...###...#",
+        "###########"
+      ],
+      "sha256": "d875e8db4afd65e56f31efd2def2a1efa1dd9a25411786bde9a8cfb0af5fdb41",
+      "corridor_width": 1
+    },
+    "1": {
+      "rows": [
+        "###########",
+        "#...###...#",
+        "#x........#",
+        "#........g#",
+        "#x..###..x#",
+        "#...###...#",
+        "###########"
+      ],
+      "sha256": "c0ab1791f73f3d3d908c0ef1a4439a3892eb9c967677203464bfaef52c2a4243",
+      "corridor_width": 2
+    }
+  },
+  "conditions": [
+    [
+      2,
+      2
+    ]
+  ],
+  "suite_conditions": [
+    [
+      2,
+      2
+    ]
+  ],
+  "sampled_conditions": false,
+  "map_count": 2,
+  "suite_map_count": 2,
+  "sampled": false,
+  "map_selection": "full suite",
+  "episodes_per_map_per_condition": 8,
+  "default_episodes_per_map_per_condition": 16,
+  "total_episodes": 16,
+  "max_steps": 80,
+  "device": "cpu",
+  "torch_threads": 1,
+  "torch_version": "2.7.1+cu128",
+  "python_version": "3.11.14",
+  "rware_version": "2.0.0",
+  "gymnasium_version": "1.4.0",
+  "seed_base": 3810000,
+  "action_seed_offset": 16127,
+  "seed_rule": "action=base+episode_index; reset=action-16127; paired widths",
+  "reset": "native then pin corridor fixture",
+  "pickup_window_steps": 25,
+  "repeat_window_steps": 3,
+  "pickup_windows": "[distinct robot count, distinct shelf count] per window; includes any final partial window"
+}

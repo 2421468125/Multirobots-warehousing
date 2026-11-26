@@ -1,0 +1,50 @@
+{
+  "parent_sha256": "5e3155bc26d108a4fb5f8d4ab0682e493c1d51be6d010b427ba2395704449465",
+  "parent_steps": 2000000,
+  "new_seed": 17,
+  "extra_steps_per_arm": 80000,
+  "arms": [
+    "000",
+    "111"
+  ],
+  "training_budget": 160000,
+  "primary": "8 independent confirmation maps, N4/Q4, 2 paired episodes each, natural reset, same frozen endpoint",
+  "corridor": "2 widths, 8 paired episodes/width, 80-step limit",
+  "case": "current 5-robot map, seeds 10000..10007",
+  "confirmation_layout_sha256": [
+    "894598fb38c6ce106d817a67c6eca1eb2aa2359ed7cede7492f910dbd3de7f43",
+    "8c4d3e62416d73adc162a5666b77d1d780db23893a0cca4f4348a338c4e89e54",
+    "4a5fc064d063e5ac96fcbbfb0a593bbb12c8a0e6bf8b3eecdfc989305904cd17",
+    "d86efc212ed4d305d77ca308c72904b0e7914b5e3d7ace01cb7384c5c14c24d6",
+    "b30a2417823527dd9e768237cad5b17d7f487ce41ae8d924999093bfebc83004",
+    "e3834e70e946ba38b6ef3ec26870d38103d5745566d812c8803a35cc8281ea23",
+    "6507f60768f6b633242db1fe997e45a011e789bd1265054d2c8ffe5375b209a0",
+    "0f9097d35ddd5780350415405e6352061f4d0a1b31ad87625505ab0cdb9e6eac"
+  ],
+  "map_config_snapshot": {
+    "checkpoint": "../runs/transfer-night/acppo/final.pt",
+    "algo": "acppo",
+    "n_agents": 5,
+    "seed": 10000,
+    "layout": [
+      "g##...##.g",
+      ".xx...xx..",
+      ".##...##..",
+      "......xx..",
+      ".xx.......",
+      ".##...xx..",
+      "g.....##.g"
+    ]
+  },
+  "training_sources": {
+    "train_transfer.py": "ea8fa2b887acc0632e0597f5b84029aac60d52cd781e5edcd03c8a7292dd375e",
+    "transfer_models.py": "d3ad451172505702b57f34662deb85bc3531736e928db5c2c4a31c181388b926",
+    "traffic_model.py": "c88d9b0e035cc6317973665b68ac4f000f224ac07b7e9beb5a0b0b7454e66b6d",
+    "traffic_initialization.py": "ca33b686c8fbff4cfb5fd1191426940e104e8498d53935fd8728d355bcdb8fa0",
+    "transfer_traffic.py": "76a9ed33bee659aa9f9711d47904a15c9798ae8d461fc6bf896a2d607e8ab882",
+    "transfer_env.py": "6079abcf645aa721f4501ebcb7a84a4a60a6f51d4bed28ac66f54e056244cf2c",
+    "eval_traffic.py": "fd4ad10254467fd6fece58c70c76dcbda1b7c0435168c6caffc6d5d6c37cbded",
+    "traffic_diagnostics.py": "a501e755e05df84d956ed3674bfc44009b3f6d3f6204dd110e3f47ae0a9055d0"
+  },
+  "status": "complete"
+}

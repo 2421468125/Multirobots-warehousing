@@ -1,0 +1,31 @@
+# Machine-local Python / uv environment and caches
+/.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Downloaded, reproducible legacy RWARE + Gym tree (training/setup_paper_env.py)
+/paper_env_vendor/
+
+# New experiments stay local by default. The curated handoff files are tracked.
+/runs/**
+!/runs/README.md
+
+# Editor, machine and credential files
+/.claude/
+/.vscode/
+/.idea/
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+Thumbs.db
+.DS_Store
+~$*
+*.log

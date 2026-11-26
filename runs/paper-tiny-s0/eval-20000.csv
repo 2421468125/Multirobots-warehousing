@@ -1,0 +1,9 @@
+env_id,method,training_seed,training_steps,eval_seed,steps,team_return,mean_agent_return,deliveries_per_100_steps
+rware-tiny-4ag-v1,seac-rware-v2-port,0,20000,40000,500,0,0.0,0.0
+rware-tiny-4ag-v1,seac-rware-v2-port,0,20000,40001,500,0,0.0,0.0
+rware-tiny-4ag-v1,seac-rware-v2-port,0,20000,40002,500,0,0.0,0.0
+rware-tiny-4ag-v1,seac-rware-v2-port,0,20000,40003,500,0,0.0,0.0
+rware-tiny-4ag-v1,seac-rware-v2-port,0,20000,40004,500,0,0.0,0.0
+rware-tiny-4ag-v1,seac-rware-v2-port,0,20000,40005,500,0,0.0,0.0
+rware-tiny-4ag-v1,seac-rware-v2-port,0,20000,40006,500,0,0.0,0.0
+rware-tiny-4ag-v1,seac-rware-v2-port,0,20000,40007,500,0,0.0,0.0

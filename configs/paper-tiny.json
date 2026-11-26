@@ -1,0 +1,5 @@
+{
+  "checkpoint": "../runs/paper-tiny-s0/step_5000000.pt",
+  "env_id": "rware-tiny-4ag-v1",
+  "seed": 40000
+}

@@ -1,0 +1,9 @@
+[submodule "upstream/seac"]
+	path = upstream/seac
+	url = https://github.com/uoe-agents/seac.git
+[submodule "robotic-warehouse"]
+	path = robotic-warehouse
+	url = https://github.com/uoe-agents/robotic-warehouse.git
+[submodule "agent-chained-policy-optimization"]
+	path = agent-chained-policy-optimization
+	url = https://github.com/dematsunaga/agent-chained-policy-optimization.git

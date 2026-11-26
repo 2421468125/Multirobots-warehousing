@@ -1,0 +1,13 @@
+policy,split,robots,episodes,mean_deliveries_per_500,mean_deliveries_per_100,fraction_episodes_with_delivery
+seac,source,4,2,0,0.0,0.0
+acppo,source,4,2,0,0.0,0.0
+seac-init,source,4,2,0,0.0,0.0
+acppo-init,source,4,2,0,0.0,0.0
+seac,train,4,2,0,0.0,0.0
+acppo,train,4,2,0,0.0,0.0
+seac-init,train,4,2,0,0.0,0.0
+acppo-init,train,4,2,0,0.0,0.0
+seac,validation,4,16,0.125,0.025,0.125
+acppo,validation,4,16,0.375,0.075,0.375
+seac-init,validation,4,16,0.0625,0.0125,0.0625
+acppo-init,validation,4,16,0,0.0,0.0

@@ -1,0 +1,173 @@
+{
+  "suite": "validation",
+  "episodes_per_layout": 2,
+  "policies": {
+    "seac": "D:\\coding2022\\reinforcement\\runs\\transfer-night\\seac\\step_50000.pt",
+    "acppo": "D:\\coding2022\\reinforcement\\runs\\transfer-night\\acppo\\step_50000.pt",
+    "seac-init": "D:\\coding2022\\reinforcement\\runs\\transfer-night\\seac\\baseline.pt",
+    "acppo-init": "D:\\coding2022\\reinforcement\\runs\\transfer-night\\acppo\\baseline.pt"
+  },
+  "layouts": {
+    "source:0": {
+      "rows": [
+        "..........",
+        ".xx....xx.",
+        ".xx....xx.",
+        ".xx....xx.",
+        ".xx....xx.",
+        ".xx....xx.",
+        ".xx....xx.",
+        ".xx....xx.",
+        ".xx....xx.",
+        "..........",
+        "....gg...."
+      ],
+      "sha256": "b3b65c5aca4e137c6478ed2ed33115445f552c58b1144fe7ceeead65d3786e58"
+    },
+    "train:0": {
+      "rows": [
+        "x.x..x....",
+        "........#x",
+        "....x..x.x",
+        "g.x#..x..x",
+        ".x#..x...#",
+        ".....#.#..",
+        "..#....x.x",
+        "gx...x...#",
+        "#...x.....",
+        "......x.x.",
+        ".xx#......",
+        ".#x..#.xx."
+      ],
+      "sha256": "8ef0f998caf8c0c43ecbcd0c7cfb8d257c6e63f5d98dc9cb96c8c7dafb864bc0"
+    },
+    "validation:0": {
+      "rows": [
+        "x...xx.g#.",
+        "x.......x.",
+        "#....x#...",
+        "..x.x.x...",
+        ".x......x.",
+        ".x....xx.g",
+        "xx........",
+        "#.x.x.x...",
+        "#........x",
+        "...#x.x...",
+        "x.........",
+        "x...#....."
+      ],
+      "sha256": "2d2354010a60c9224f4ee23d9edaa1036bf353f29d689d7afbec5e44538326fe"
+    },
+    "validation:1": {
+      "rows": [
+        "...x.....x..",
+        "....x#xx....",
+        "x....x#.#x#.",
+        ".x......x#xg",
+        "....x..xx...",
+        ".....x.....x",
+        "g..x#..x....",
+        ".xx.......x.",
+        "...##....###",
+        "..x..x#...#x",
+        "...x....x..."
+      ],
+      "sha256": "5a8e52ebefadab6bb72fe125ee5c7814ee5a33677e35daa1267484518a651696"
+    },
+    "validation:2": {
+      "rows": [
+        "##g......x.",
+        "........#..",
+        "..x..x#...x",
+        ".xx.x......",
+        "....x.xx..#",
+        "g.#....xx..",
+        ".xxx..xx..#",
+        "........x..",
+        "....x..#..x",
+        ".x...x....."
+      ],
+      "sha256": "d85afe4ef6e1d77b1f6a89466cd86c64b6ef0e3b2af4c67acffdf3cbcd7870e8"
+    },
+    "validation:3": {
+      "rows": [
+        "...x.x....##",
+        "...x..#.....",
+        "xx..x.#x.x..",
+        ".x........#.",
+        "..x..x.....x",
+        "....x....xx.",
+        "gxx##....x..",
+        "x#.....x.#x.",
+        "....x.x..#..",
+        "..x......g.."
+      ],
+      "sha256": "bbd75271280f47971fa59f59844d5cad984086630c104de128173e8d4794c6fe"
+    },
+    "validation:4": {
+      "rows": [
+        "..g.x........",
+        "..xx...x...x.",
+        "#...x...xx#..",
+        "x.....x.x....",
+        ".....#.......",
+        "g.x.....x.xx.",
+        ".#.x...x....x",
+        "....x.#.x..xx",
+        "......x...x#.",
+        "#xx.........."
+      ],
+      "sha256": "464caa2513eb267f8bb286932f4d851e9024669a7567e3e863e41f6823a4110c"
+    },
+    "validation:5": {
+      "rows": [
+        "....x..x.g",
+        "......x...",
+        ".....x..xx",
+        "x#........",
+        ".#x..x.x..",
+        ".x#.x..x#x",
+        "gx...#..x#",
+        "..x.x.#.x.",
+        "x.........",
+        ".....x..x.",
+        ".#..#....."
+      ],
+      "sha256": "7b965005dfcedd68039dbc42b4fe4afeeccbb49f9e65d712c81dc8f6ea920e6b"
+    },
+    "validation:6": {
+      "rows": [
+        ".#.x..x#.#g",
+        ".x.x...x...",
+        ".......x..x",
+        "x....#..#..",
+        ".....##....",
+        "...x.x.#...",
+        "x..x...x.x#",
+        "...xxx.x...",
+        ".x..x......",
+        "...x....x..",
+        ".x.x...#...",
+        ".x...x...#g"
+      ],
+      "sha256": "034a866b61183fa1b15662d7c1678ddb65dafdd973c2df62e11a7d7a6c9328e7"
+    },
+    "validation:7": {
+      "rows": [
+        "#..g....xx",
+        ".#x...xx#.",
+        "....x..x..",
+        "......x.x.",
+        "x#..##..x.",
+        "x......xx.",
+        "...#......",
+        ".#..x..x..",
+        ".....x....",
+        "x..xxx....",
+        ".g.....x.."
+      ],
+      "sha256": "821ce36018d88809942c820f87a909f5505149f65e7d51de6aa2ace404db9609"
+    }
+  },
+  "skipped": []
+}

@@ -1,0 +1,5 @@
+{
+  "checkpoint": "../runs/mini-160k-s0/final.pt",
+  "env_id": "rware-course-mini-4ag-v0",
+  "seed": 10000
+}

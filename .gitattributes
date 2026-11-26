@@ -1,0 +1,12 @@
+# Keep project scripts identical on Windows and Linux (training provenance hashes).
+* text=auto
+*.py text eol=lf
+*.ps1 text eol=lf
+*.md text eol=lf
+*.json text eol=lf
+*.pt binary
+*.png binary
+*.pdf binary
+*.docx binary
+# Original CSV/JSONL byte streams and resume offsets must survive checkout.
+runs/** -text

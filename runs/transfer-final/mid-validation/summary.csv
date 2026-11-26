@@ -1,0 +1,13 @@
+policy,split,robots,episodes,mean_deliveries_per_500,mean_deliveries_per_100,fraction_episodes_with_delivery
+single-absolute,source,4,4,4,0.8,1.0
+seac,source,4,4,4.5,0.9,1.0
+acppo,source,4,4,5.75,1.15,1.0
+random,source,4,4,0,0.0,0.0
+single-absolute,train,4,4,0.5,0.1,0.5
+seac,train,4,4,4.5,0.9,1.0
+acppo,train,4,4,5.5,1.1,1.0
+random,train,4,4,0.5,0.1,0.5
+single-absolute,validation,4,32,0.53125,0.10625,0.375
+seac,validation,4,32,5.53125,1.10625,1.0
+acppo,validation,4,32,9.21875,1.84375,1.0
+random,validation,4,32,0.1875,0.0375,0.1875

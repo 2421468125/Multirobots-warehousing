@@ -1,0 +1,308 @@
+{
+  "protocol": {
+    "steps": 100000,
+    "seeds": [
+      7
+    ],
+    "groups": [
+      "000",
+      "001",
+      "010",
+      "011",
+      "100",
+      "101",
+      "110",
+      "111"
+    ],
+    "stages": [
+      [
+        "warm-validation",
+        50000,
+        "validation",
+        4,
+        1,
+        [
+          "4:4"
+        ]
+      ],
+      [
+        "final-validation",
+        100000,
+        "validation",
+        4,
+        1,
+        [
+          "4:4"
+        ]
+      ],
+      [
+        "primary-test",
+        100000,
+        "test",
+        12,
+        2,
+        [
+          "4:4"
+        ]
+      ],
+      [
+        "low-NQ",
+        100000,
+        "test",
+        3,
+        1,
+        [
+          "2:2",
+          "2:4",
+          "4:2"
+        ]
+      ],
+      [
+        "stress",
+        100000,
+        "stress",
+        2,
+        1,
+        [
+          "4:4",
+          "6:4"
+        ]
+      ],
+      [
+        "corridor",
+        100000,
+        "corridor",
+        2,
+        4,
+        []
+      ]
+    ],
+    "training_budget": 800000,
+    "frozen_env_step_limit": 185120,
+    "versions": {
+      "python": "3.11.14",
+      "torch": "2.7.1+cu128",
+      "numpy": "1.26.4",
+      "gymnasium": "1.4.0",
+      "device": "cuda",
+      "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+      "cuda": "12.8"
+    },
+    "train_source_sha256": {
+      "train_transfer.py": "0fcc0236a9c1cd6f668b02807dec36f6954f0cf56e8ecc9d100154745adc18f0",
+      "transfer_models.py": "d3ad451172505702b57f34662deb85bc3531736e928db5c2c4a31c181388b926",
+      "traffic_model.py": "c88d9b0e035cc6317973665b68ac4f000f224ac07b7e9beb5a0b0b7454e66b6d",
+      "transfer_env.py": "962a40ccd803eae4d9b42b87ba5e3f402f324634548131ada59f4487395ab791",
+      "transfer_features.py": "19bdedb7eab0162ea2c0034ca0fdc2deb9937ed7ca213a25423b6f8e36ad9e49",
+      "transfer_traffic.py": "76a9ed33bee659aa9f9711d47904a15c9798ae8d461fc6bf896a2d607e8ab882",
+      "traffic_diagnostics.py": "a501e755e05df84d956ed3674bfc44009b3f6d3f6204dd110e3f47ae0a9055d0"
+    },
+    "eval_source_sha256": {
+      "train_transfer.py": "0fcc0236a9c1cd6f668b02807dec36f6954f0cf56e8ecc9d100154745adc18f0",
+      "transfer_models.py": "d3ad451172505702b57f34662deb85bc3531736e928db5c2c4a31c181388b926",
+      "traffic_model.py": "c88d9b0e035cc6317973665b68ac4f000f224ac07b7e9beb5a0b0b7454e66b6d",
+      "transfer_env.py": "962a40ccd803eae4d9b42b87ba5e3f402f324634548131ada59f4487395ab791",
+      "transfer_features.py": "19bdedb7eab0162ea2c0034ca0fdc2deb9937ed7ca213a25423b6f8e36ad9e49",
+      "transfer_traffic.py": "76a9ed33bee659aa9f9711d47904a15c9798ae8d461fc6bf896a2d607e8ab882",
+      "traffic_diagnostics.py": "a501e755e05df84d956ed3674bfc44009b3f6d3f6204dd110e3f47ae0a9055d0",
+      "eval_traffic.py": "e99118d4c6096f60e8bf0eafdaa44fc2d2cee064d9683f0df4905e845cc61f35"
+    },
+    "pythonhashseed": "0",
+    "warm_start": "first 50000 joint steps; even creation index; best of 4 legal resets; natural evaluation"
+  },
+  "status": "complete",
+  "evaluations": [
+    {
+      "stage": "warm-validation",
+      "directory": "seed-7\\000\\eval\\warm-validation"
+    },
+    {
+      "stage": "final-validation",
+      "directory": "seed-7\\000\\eval\\final-validation"
+    },
+    {
+      "stage": "primary-test",
+      "directory": "seed-7\\000\\eval\\primary-test"
+    },
+    {
+      "stage": "low-NQ",
+      "directory": "seed-7\\000\\eval\\low-NQ"
+    },
+    {
+      "stage": "stress",
+      "directory": "seed-7\\000\\eval\\stress"
+    },
+    {
+      "stage": "corridor",
+      "directory": "seed-7\\000\\eval\\corridor"
+    },
+    {
+      "stage": "warm-validation",
+      "directory": "seed-7\\001\\eval\\warm-validation"
+    },
+    {
+      "stage": "final-validation",
+      "directory": "seed-7\\001\\eval\\final-validation"
+    },
+    {
+      "stage": "primary-test",
+      "directory": "seed-7\\001\\eval\\primary-test"
+    },
+    {
+      "stage": "low-NQ",
+      "directory": "seed-7\\001\\eval\\low-NQ"
+    },
+    {
+      "stage": "stress",
+      "directory": "seed-7\\001\\eval\\stress"
+    },
+    {
+      "stage": "corridor",
+      "directory": "seed-7\\001\\eval\\corridor"
+    },
+    {
+      "stage": "warm-validation",
+      "directory": "seed-7\\010\\eval\\warm-validation"
+    },
+    {
+      "stage": "final-validation",
+      "directory": "seed-7\\010\\eval\\final-validation"
+    },
+    {
+      "stage": "primary-test",
+      "directory": "seed-7\\010\\eval\\primary-test"
+    },
+    {
+      "stage": "low-NQ",
+      "directory": "seed-7\\010\\eval\\low-NQ"
+    },
+    {
+      "stage": "stress",
+      "directory": "seed-7\\010\\eval\\stress"
+    },
+    {
+      "stage": "corridor",
+      "directory": "seed-7\\010\\eval\\corridor"
+    },
+    {
+      "stage": "warm-validation",
+      "directory": "seed-7\\011\\eval\\warm-validation"
+    },
+    {
+      "stage": "final-validation",
+      "directory": "seed-7\\011\\eval\\final-validation"
+    },
+    {
+      "stage": "primary-test",
+      "directory": "seed-7\\011\\eval\\primary-test"
+    },
+    {
+      "stage": "low-NQ",
+      "directory": "seed-7\\011\\eval\\low-NQ"
+    },
+    {
+      "stage": "stress",
+      "directory": "seed-7\\011\\eval\\stress"
+    },
+    {
+      "stage": "corridor",
+      "directory": "seed-7\\011\\eval\\corridor"
+    },
+    {
+      "stage": "warm-validation",
+      "directory": "seed-7\\100\\eval\\warm-validation"
+    },
+    {
+      "stage": "final-validation",
+      "directory": "seed-7\\100\\eval\\final-validation"
+    },
+    {
+      "stage": "primary-test",
+      "directory": "seed-7\\100\\eval\\primary-test"
+    },
+    {
+      "stage": "low-NQ",
+      "directory": "seed-7\\100\\eval\\low-NQ"
+    },
+    {
+      "stage": "stress",
+      "directory": "seed-7\\100\\eval\\stress"
+    },
+    {
+      "stage": "corridor",
+      "directory": "seed-7\\100\\eval\\corridor"
+    },
+    {
+      "stage": "warm-validation",
+      "directory": "seed-7\\101\\eval\\warm-validation"
+    },
+    {
+      "stage": "final-validation",
+      "directory": "seed-7\\101\\eval\\final-validation"
+    },
+    {
+      "stage": "primary-test",
+      "directory": "seed-7\\101\\eval\\primary-test"
+    },
+    {
+      "stage": "low-NQ",
+      "directory": "seed-7\\101\\eval\\low-NQ"
+    },
+    {
+      "stage": "stress",
+      "directory": "seed-7\\101\\eval\\stress"
+    },
+    {
+      "stage": "corridor",
+      "directory": "seed-7\\101\\eval\\corridor"
+    },
+    {
+      "stage": "warm-validation",
+      "directory": "seed-7\\110\\eval\\warm-validation"
+    },
+    {
+      "stage": "final-validation",
+      "directory": "seed-7\\110\\eval\\final-validation"
+    },
+    {
+      "stage": "primary-test",
+      "directory": "seed-7\\110\\eval\\primary-test"
+    },
+    {
+      "stage": "low-NQ",
+      "directory": "seed-7\\110\\eval\\low-NQ"
+    },
+    {
+      "stage": "stress",
+      "directory": "seed-7\\110\\eval\\stress"
+    },
+    {
+      "stage": "corridor",
+      "directory": "seed-7\\110\\eval\\corridor"
+    },
+    {
+      "stage": "warm-validation",
+      "directory": "seed-7\\111\\eval\\warm-validation"
+    },
+    {
+      "stage": "final-validation",
+      "directory": "seed-7\\111\\eval\\final-validation"
+    },
+    {
+      "stage": "primary-test",
+      "directory": "seed-7\\111\\eval\\primary-test"
+    },
+    {
+      "stage": "low-NQ",
+      "directory": "seed-7\\111\\eval\\low-NQ"
+    },
+    {
+      "stage": "stress",
+      "directory": "seed-7\\111\\eval\\stress"
+    },
+    {
+      "stage": "corridor",
+      "directory": "seed-7\\111\\eval\\corridor"
+    }
+  ]
+}

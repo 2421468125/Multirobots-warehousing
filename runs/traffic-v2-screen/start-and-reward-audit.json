@@ -1,0 +1,98 @@
+[
+  {
+    "modules": "000",
+    "training_seed": 7,
+    "steps": 100000,
+    "episodes": 200,
+    "screened": 52,
+    "schedule_sha256": "47d46dcdbc3b4b19987fdcb2fedb8954dc9361fbec3d2de46872a5938db35c41",
+    "max_pbrs_telescope_error": 3.3306690738754696e-15,
+    "raw_train_deliveries": 25.0,
+    "no_observed_delivery": 178,
+    "mean_observed_first_delivery_step": 239.54545454545453
+  },
+  {
+    "modules": "001",
+    "training_seed": 7,
+    "steps": 100000,
+    "episodes": 200,
+    "screened": 52,
+    "schedule_sha256": "47d46dcdbc3b4b19987fdcb2fedb8954dc9361fbec3d2de46872a5938db35c41",
+    "max_pbrs_telescope_error": 3.9968028886505635e-15,
+    "raw_train_deliveries": 29.0,
+    "no_observed_delivery": 175,
+    "mean_observed_first_delivery_step": 276.64
+  },
+  {
+    "modules": "010",
+    "training_seed": 7,
+    "steps": 100000,
+    "episodes": 200,
+    "screened": 52,
+    "schedule_sha256": "47d46dcdbc3b4b19987fdcb2fedb8954dc9361fbec3d2de46872a5938db35c41",
+    "max_pbrs_telescope_error": 3.6637359812630166e-15,
+    "raw_train_deliveries": 31.0,
+    "no_observed_delivery": 171,
+    "mean_observed_first_delivery_step": 262.1034482758621
+  },
+  {
+    "modules": "011",
+    "training_seed": 7,
+    "steps": 100000,
+    "episodes": 200,
+    "screened": 52,
+    "schedule_sha256": "47d46dcdbc3b4b19987fdcb2fedb8954dc9361fbec3d2de46872a5938db35c41",
+    "max_pbrs_telescope_error": 3.1086244689504383e-15,
+    "raw_train_deliveries": 19.0,
+    "no_observed_delivery": 183,
+    "mean_observed_first_delivery_step": 256.2352941176471
+  },
+  {
+    "modules": "100",
+    "training_seed": 7,
+    "steps": 100000,
+    "episodes": 200,
+    "screened": 52,
+    "schedule_sha256": "47d46dcdbc3b4b19987fdcb2fedb8954dc9361fbec3d2de46872a5938db35c41",
+    "max_pbrs_telescope_error": 3.1086244689504383e-15,
+    "raw_train_deliveries": 24.0,
+    "no_observed_delivery": 177,
+    "mean_observed_first_delivery_step": 257.60869565217394
+  },
+  {
+    "modules": "101",
+    "training_seed": 7,
+    "steps": 100000,
+    "episodes": 200,
+    "screened": 52,
+    "schedule_sha256": "47d46dcdbc3b4b19987fdcb2fedb8954dc9361fbec3d2de46872a5938db35c41",
+    "max_pbrs_telescope_error": 3.774758283725532e-15,
+    "raw_train_deliveries": 33.0,
+    "no_observed_delivery": 172,
+    "mean_observed_first_delivery_step": 231.10714285714286
+  },
+  {
+    "modules": "110",
+    "training_seed": 7,
+    "steps": 100000,
+    "episodes": 200,
+    "screened": 52,
+    "schedule_sha256": "47d46dcdbc3b4b19987fdcb2fedb8954dc9361fbec3d2de46872a5938db35c41",
+    "max_pbrs_telescope_error": 4.440892098500626e-15,
+    "raw_train_deliveries": 24.0,
+    "no_observed_delivery": 178,
+    "mean_observed_first_delivery_step": 233.22727272727272
+  },
+  {
+    "modules": "111",
+    "training_seed": 7,
+    "steps": 100000,
+    "episodes": 200,
+    "screened": 52,
+    "schedule_sha256": "47d46dcdbc3b4b19987fdcb2fedb8954dc9361fbec3d2de46872a5938db35c41",
+    "max_pbrs_telescope_error": 3.774758283725532e-15,
+    "raw_train_deliveries": 39.0,
+    "no_observed_delivery": 166,
+    "mean_observed_first_delivery_step": 248.38235294117646
+  }
+]

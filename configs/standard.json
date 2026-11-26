@@ -1,0 +1,5 @@
+{
+  "checkpoint": "../runs/standard-500k-s0/final.pt",
+  "env_id": "rware-tiny-4ag-v2",
+  "seed": 20000
+}

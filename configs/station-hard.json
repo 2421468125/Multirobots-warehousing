@@ -1,0 +1,11 @@
+{
+  "scenario": "parcel_station",
+  "checkpoint": "../runs/traffic-v2-refine/111/final.pt",
+  "algo": "acppo",
+  "layout_file": "station/maps/hard.txt",
+  "orders_file": "station/orders/weekday.json",
+  "n_agents": 6,
+  "max_active": 6,
+  "max_steps": 600,
+  "seed": 10000
+}

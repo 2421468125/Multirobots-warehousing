@@ -1,0 +1,9 @@
+{
+  "checkpoint": "../runs/transfer-final/seac/step_300000.pt",
+  "algo": "seac",
+  "map_split": "validation",
+  "map_index": 0,
+  "n_agents": 4,
+  "seed": 10000,
+  "max_steps": 500
+}
