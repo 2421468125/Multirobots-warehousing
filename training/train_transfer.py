@@ -125,7 +125,7 @@ class Episode:
     traffic: TrafficEpisode | None = None
 
 
-def start_episode(rows, index, count, seed, *, modules=None, creation_index=0, env_steps=0):
+def start_episode(rows, index, count, seed, *, modules=None, creation_index=0, env_steps=0, cold_start=True):
     env = make_env(rows[index], count, max_steps=MAX_EPISODE_STEPS)
     traffic = None
     try:
@@ -133,7 +133,7 @@ def start_episode(rows, index, count, seed, *, modules=None, creation_index=0, e
             env.reset(seed=seed)
             obs, phi = features(env)
         else:
-            screen = env_steps < WARM_START_STEPS and creation_index % 2 == 0
+            screen = cold_start and env_steps < WARM_START_STEPS and creation_index % 2 == 0
             start = choose_start(env, seed, screen)
             team_shaping = modules[2] == "1"
             obs, info = coord_features(env, diagnostics=False)
@@ -142,7 +142,7 @@ def start_episode(rows, index, count, seed, *, modules=None, creation_index=0, e
             estimate = start["estimated_steps"]
             provenance = {
                 "creation_index": creation_index, "start_env_steps": env_steps,
-                "screened": screen, "warm_start_steps": WARM_START_STEPS,
+                "screened": screen, "warm_start_steps": WARM_START_STEPS if cold_start else 0,
                 "base_seed": seed, "selected_seed": int(start["selected_seed"]),
                 "candidate_index": int(start["candidate_index"]),
                 "estimated_steps": (int(estimate) if estimate is not None and math.isfinite(estimate) else None),
@@ -257,10 +257,16 @@ def train(args, device):
     if getattr(args, 'init_from_acppo', None) is not None:
         from traffic_initialization import inherit_base
         lineage = inherit_base(model, args.init_from_acppo)
-    optimizer = torch.optim.Adam(model.parameters(), lr=LEARNING_RATE)
+    continued = getattr(args, 'init_from_traffic', None) is not None
+    if continued:
+        from traffic_initialization import inherit_traffic
+        lineage = inherit_traffic(model, args.init_from_traffic, modules)
+    rate = 1e-4 if continued else LEARNING_RATE
+    optimizer = torch.optim.Adam(model.parameters(), lr=rate)
     layouts = layout_schedule(args.maps, args.seed)
     indices = TRAIN_INDICES if args.maps == "multi" else TRAIN_INDICES[:1]
-    rows = {index: make_layout("train", index) for index in indices}
+    demo_rows = getattr(args, 'demo_rows', None)
+    rows = {0: demo_rows} if demo_rows is not None else {index: make_layout("train", index) for index in indices}
     # Map selection and episode randomness are independent. Matching runs use
     # the same sequence of reset seeds with or without map randomization.
     seed_rng = np.random.default_rng(np.random.SeedSequence([args.seed, 1]))
@@ -270,7 +276,7 @@ def train(args, device):
     def new_episode(count):
         nonlocal creation_index
         episode = start_episode(rows, next(layouts), count, int(seed_rng.integers(2**32)),
-                                modules=modules, creation_index=creation_index, env_steps=steps)
+                                modules=modules, creation_index=creation_index, env_steps=steps, cold_start=not continued)
         creation_index += 1
         return episode
 
@@ -298,13 +304,15 @@ def train(args, device):
                 "train_counts": list(args.train_counts), "shaping": args.shaping,
                 "reward_mode": "potential_shaped" if args.shaping else "sparse",
                 "gamma": GAMMA, "num_envs": len(slots), "rollout": args.rollout,
-                "max_episode_steps": MAX_EPISODE_STEPS, "learning_rate": LEARNING_RATE,
+                "max_episode_steps": MAX_EPISODE_STEPS, "learning_rate": rate,
             }
+            if demo_rows is not None:
+                config.update(maps='demo-layout', train_layout_indices=[], train_layout=list(demo_rows))
             if modules is not None:
                 config.update(
                     policy_version=TRAFFIC_POLICY_VERSION, modules=modules, clearance_rows=CLEARANCE_ROWS,
                     ray_order=list(RAY_ORDER), flow_weight=FLOW_WEIGHT, pick_weight=PICK_WEIGHT,
-                    repeat_window=REPEAT_WINDOW, warm_start_steps=WARM_START_STEPS,
+                    repeat_window=REPEAT_WINDOW, warm_start_steps=0 if continued else WARM_START_STEPS,
                     warm_start_candidates=WARM_START_CANDIDATES,
                 )
             save_checkpoint(args.out / "baseline.pt", model, 0, config)
@@ -404,8 +412,13 @@ def parse_args(argv=None):
     parser.add_argument("--log-every", type=int, default=10_000, help="Progress reporting interval; 0 disables")
     parser.add_argument("--train-counts", nargs="+", default=["2,3,4"], metavar="N",
                         help="Rotate team sizes on episode resets, e.g. 2 3 4 (default) or 4")
-    parser.add_argument('--init-from-acppo', type=Path, help='Optional trained 60-feature base for paired fine-tuning; not used in the from-scratch factorial screen')
+    parent = parser.add_mutually_exclusive_group()
+    parent.add_argument('--init-from-acppo', type=Path, help='Initialize from a trained 60-feature base')
+    parent.add_argument('--init-from-traffic', type=Path, help='Load a matching 94-feature traffic policy; fresh Adam, no cold-start screening')
+    parser.add_argument('--demo-config', type=Path, help='Fine-tune on the inline demo layout and team size, with natural resets')
     args = parser.parse_args(argv)
+    if args.init_from_traffic is not None and args.acppo_modules is None:
+        parser.error('--init-from-traffic requires --acppo-modules')
     if args.init_from_acppo is not None and args.acppo_modules is None:
         parser.error('--init-from-acppo requires a traffic v2 module selection')
     if args.acppo_modules is not None:
@@ -423,6 +436,14 @@ def parse_args(argv=None):
     if (not set(args.train_counts) <= {2, 3, 4}
             or len(set(args.train_counts)) != len(args.train_counts)):
         parser.error("--train-counts must list distinct team sizes from 2, 3, and 4")
+    if args.demo_config is not None:
+        if args.init_from_traffic is None:
+            parser.error('--demo-config is for fine-tuning a traffic checkpoint')
+        demo = json.loads(args.demo_config.read_text(encoding='utf-8-sig'))
+        if set(demo) - {'checkpoint','algo','seed','layout','n_agents','max_steps'} or demo.get('max_steps', 500) != 500:
+            parser.error('--demo-config supports an inline layout, default requests, natural resets and 500 steps only')
+        args.demo_rows = demo['layout']
+        args.maps, args.train_counts = 'fixed', (demo['n_agents'],)
     if min(args.steps, args.num_envs, args.rollout) <= 0:
         parser.error("--steps, --num-envs, and --rollout must be positive")
     if min(args.seed, args.save_every, args.log_every) < 0 or not math.isfinite(args.shaping) or args.shaping < 0:

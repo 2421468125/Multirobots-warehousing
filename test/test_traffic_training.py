@@ -57,6 +57,30 @@ class TrafficTrainingTest(unittest.TestCase):
                     episode.env.close()
         self.assertTrue(torch.equal(torch.random.get_rng_state(), rng_before))
 
+    def test_demo_continuation_preserves_all_weights_and_counts_only_new_steps(self):
+        with TemporaryDirectory() as temp, redirect_stdout(StringIO()):
+            root = Path(temp)
+            parent = root / 'parent.pt'
+            model = make_model('acppo', 94, modules='111')
+            with torch.no_grad():
+                model.view_projection.weight.fill_(.012)
+            torch.save(dict(algo='acppo', policy_version='acppo-traffic-v2', modules='111',
+                            obs_dim=94, seed=17, steps=80000, parent_training_steps=2000000,
+                            model=model.state_dict()), parent)
+            layout = ['.xx.g', '.....', 'g.xx.']
+            cfg = root / 'demo.json'
+            cfg.write_text(json.dumps(dict(layout=layout, n_agents=5)), encoding='utf-8')
+            flags = ['--algo','acppo','--init-from-traffic',str(parent),'--demo-config',str(cfg),
+                     '--steps','32','--num-envs','2','--device','cpu']
+            trainer.main([*flags,'--acppo-modules','111','--out',str(root/'ok')])
+            initial, final = [torch.load(root/'ok'/p, weights_only=True) for p in ('baseline.pt','final.pt')]
+            self.assertEqual((final['parent_training_steps'], final['parent_stage_steps'], final['steps']), (2080000,80000,32))
+            self.assertEqual((final['train_layout'],final['train_counts'],final['warm_start_steps']), (layout,[5],0))
+            self.assertTrue(all(torch.equal(t,initial['model'][k]) for k,t in model.state_dict().items()))
+            self.assertTrue(any(not torch.equal(t,final['model'][k]) for k,t in model.state_dict().items()))
+            with self.assertRaises(SystemExit), redirect_stderr(StringIO()):
+                trainer.main([*flags,'--acppo-modules','000','--out',str(root/'mismatch')])
+
     def test_team_shaping_across_rollout_cuts_and_terminal_delivery(self):
         class Env:
             def __init__(self):

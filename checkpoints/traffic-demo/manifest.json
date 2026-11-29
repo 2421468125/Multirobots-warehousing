@@ -1,0 +1,26 @@
+{
+  "000": {
+    "device": "cpu",
+    "training_seconds": 943.9565274000051,
+    "sha256": "8b3b049514f61601c6acd7c4138c898b19cb926c1da9c2a8dd1965ef510fb4f0",
+    "parent_sha256": "c3d0469fa2d13020c0c2a1303e1b8b6c8e5e1673e4eeb759d9af5e0b5c52fe81",
+    "ancestor_sha256": "5e3155bc26d108a4fb5f8d4ab0682e493c1d51be6d010b427ba2395704449465",
+    "parent_total_steps": 2080000,
+    "additional_steps": 1000000,
+    "total_steps": 3080000,
+    "seed": 29,
+    "learning_rate": 0.0001
+  },
+  "111": {
+    "device": "cuda",
+    "training_seconds": 1287.618032999977,
+    "sha256": "f078af440f4cea7372584f531ef33d8f174447058375b06ab647410bbcd933c6",
+    "parent_sha256": "d6d85f2cad665080aee8576a5e61e9a3bc038e5fa9c14b24178d36dfa17620f5",
+    "ancestor_sha256": "5e3155bc26d108a4fb5f8d4ab0682e493c1d51be6d010b427ba2395704449465",
+    "parent_total_steps": 2080000,
+    "additional_steps": 1000000,
+    "total_steps": 3080000,
+    "seed": 29,
+    "learning_rate": 0.0001
+  }
+}

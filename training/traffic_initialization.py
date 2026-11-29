@@ -1,7 +1,24 @@
-"""Initialize only compatible legacy ACPPO layers; new traffic projections keep their zero start."""
+"""Warm starts for a legacy ACPPO base or a matching, already trained traffic policy."""
 import hashlib
 from pathlib import Path
 import torch
+
+
+def inherit_traffic(model, path, modules):
+    from transfer_models import TRAFFIC_POLICY_VERSION, TRAFFIC_OBS_DIM
+    path = Path(path)
+    old = torch.load(path, map_location='cpu', weights_only=True)
+    if (old.get('algo'), old.get('policy_version'), old.get('obs_dim'), old.get('modules')) != (
+            'acppo', TRAFFIC_POLICY_VERSION, TRAFFIC_OBS_DIM, modules):
+        raise ValueError('traffic warm start requires a matching trained module mask and policy version')
+    if old.get('steps', 0) <= 0 or not all(torch.isfinite(t).all() for t in old['model'].values()):
+        raise ValueError('invalid trained traffic checkpoint')
+    model.load_state_dict(old['model'], strict=True)
+    return {'parent_training_steps': old.get('parent_training_steps', 0) + old['steps'],
+            'parent_stage_steps': old['steps'], 'parent_training_seed': old.get('seed'),
+            'parent_checkpoint_sha256': hashlib.sha256(path.read_bytes()).hexdigest(),
+            'ancestor_checkpoint_sha256': old.get('parent_checkpoint_sha256'),
+            'initialization': 'traffic ACPPO full policy; fresh optimizer; steps count additional interaction'}
 
 
 def inherit_base(model, path):
